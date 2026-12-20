@@ -76,6 +76,9 @@ func AddAttributeToSpan(span trace.Span, name string, val any) {
 
 // RecordError record error into span with pretty stacktrace including code path and line number
 func RecordError(span trace.Span, err error) error {
+	if err == nil {
+		return nil
+	}
 	_, file, line, ok := runtime.Caller(1)
 	if ok {
 		span.SetStatus(codes.Error, err.Error())
